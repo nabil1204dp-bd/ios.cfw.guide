@@ -3,8 +3,14 @@ node_modules
 .cache
 dist
 package-lock.json
-yarn.lock
 yarn-error.log
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
 docs/.vuepress/public/main.json
 docs/.vuepress/public/pages.json
 .DS_STORE
