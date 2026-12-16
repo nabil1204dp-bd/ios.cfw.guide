@@ -1,4 +1,6 @@
 const { createPage } = require('@vuepress/core')
+const fs = require('fs')
+const path = require('path')
 
 global.iosList = require('../../../json/ios');
 global.deviceList = require('../../../json/deviceList');
@@ -28,6 +30,11 @@ module.exports = function(themeLocale, localePath) {
       const page = app.pages[p]
       const fm = page.frontmatter
       if (!fm.hasOwnProperty('pkgman') || fm.pkgman == 'none') continue
+      const includeDir = path.resolve(process.cwd(), 'docs', fm.lang, 'include')
+      const requestedInclude = `using-${fm.pkgman}.md`
+      const includeFile = fs.readdirSync(includeDir).find(file =>
+        file.toLowerCase() === requestedInclude.toLowerCase()
+      ) || requestedInclude
       ret.push({
         path: page.path.replace('index.html', '').replace('.html','\/') + `using-${fm.pkgman}.html`,
         frontmatter: {
@@ -38,7 +45,7 @@ module.exports = function(themeLocale, localePath) {
           lastUpdated: false,
           contributors: false,
         },
-        content: `!!!include(./docs/${fm.lang}/include/using-${fm.pkgman}.md)!!!`
+        content: `!!!include(./docs/${fm.lang}/include/${includeFile})!!!`
       })
     }
     return ret;
